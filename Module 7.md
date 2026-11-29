@@ -1,9 +1,9 @@
 ## EXP NO:1 C PROGRAM FOR ARRAY OF STRUCTURE TO CHECK ELIGIBILITY FOR THE VACCINE.
 
-### Aim:
+## Aim:
 To write a C program for array of structure to check eligibility for the vaccine person age above 6 years of age.
 
-### Algorithm:
+## Algorithm:
 1.	Declare structure eligible with age (integer) and n (character array)
 2.	Declare variable e of type eligible
 3.	Input age and name using scanf, store in e
@@ -14,9 +14,8 @@ Else
 5.	Print details (e.age, e.n)
 6.	Return 0
  
-### Program:
-
-```c
+## Program:
+```
 #include <stdio.h>
 
 struct eligible {
@@ -42,23 +41,22 @@ int main() {
 ```
 
 
-### Output:
 
-<img width="568" height="134" alt="image" src="https://github.com/user-attachments/assets/ee5bb1f8-2ef9-4a69-bd1d-8ff37e1406f7" />
+## Output:
+
+<img width="570" height="136" alt="Screenshot 2026-11-29 082050" src="https://github.com/user-attachments/assets/f44a6992-470c-45b5-92cb-37b1d1b9419f" />
 
 
-
-### Result:
+## Result:
 Thus, the program is verified successfully. 
 
----
+
 
 ## EXP NO:2 C PROGRAM FOR PASSING STRUCTURES AS FUNCTION ARGUMENTS AND RETURNING A STRUCTURE FROM A FUNCTION
-
-### Aim:
+## Aim:
 To write a C program for passing structure as function and returning a structure from a function
 
-### Algorithm:
+## Algorithm:
 1.	Define structure numbers with members a and b.
 2.	Declare variable n of type numbers.
 3.	Prompt the user to enter values for a and b.
@@ -67,48 +65,52 @@ To write a C program for passing structure as function and returning a structure
 6.	Print the result returned by the add function.
 7.	Return 0
  
-### Program:
-```c
+## Program:
+
+```
 #include<stdio.h>
 
-struct numbers{
+struct numbers {
     int a;
     int b;
-}n;
+};
 
-int add(struct numbers n);
-
-int main(){
-    scanf("%d %d ",&n.a,&n.b);
-    printf("%d",add(n));
+int add(struct numbers n) {
+    return n.a + n.b;
 }
 
-int add(struct numbers n){
-    return n.a+n.b;
+int main() {
+    struct numbers num;
+    int sum;
+    scanf("%d %d", &num.a, &num.b);
+    sum = add(num);
+    printf("%d", sum);
+    return 0;
 }
 ```
 
 
 
 
-### Output:
 
-<img width="259" height="298" alt="image" src="https://github.com/user-attachments/assets/4272eafa-89bb-4429-bcb7-e5bbc37f25ed" />
-
+## Output:
 
 
 
-### Result:
+<img width="836" height="355" alt="Screenshot 2026-11-29 081238" src="https://github.com/user-attachments/assets/00698ab1-5784-46a2-8f05-b10ad02f12f3" />
+
+
+## Result:
 Thus, the program is verified successfully
 
----
+
  
 ## EXP.NO:3 C PROGRAM TO READ A FILE NAME FROM USER AND WRITE THAT FILE USING FOPEN()
 
-### Aim:
+## Aim:
 To write a C program to read a file name from user
 
-### Algorithm:
+## Algorithm:
 1.	Include the necessary header file stdio.h.
 2.	Begin the main function.
 3.	Declare a file pointer p.
@@ -119,45 +121,42 @@ Use scanf to input the file name into the name array.
 6.	Use fopen to open a file with the name provided by the user in write mode ("w").
 -	If successful, continue to the next step.
 -	If unsuccessful, print an error message and exit the program with a non-zero status.
-7.	Print a message indicating that the file has been opened successfully.
-8.	Use fclose to close the file.
-9.	Print a message indicating that the file has been closed.
-10.	End the main function.
-11.	Return 0 to indicate successful program execution.
+1.	Print a message indicating that the file has been opened successfully.
+2.	Use fclose to close the file.
+3.	Print a message indicating that the file has been closed.
+4.	End the main function.
+5.	Return 0 to indicate successful program execution.
  
-### Program:
-```c
+## Program:
+
+```
 #include <stdio.h>
-int main(){
-    FILE *file;
-    char a[100];
-    scanf("%s", a);
-    file = fopen(a, "w");
-    printf("%s File Created Successfully\n", a);
-    printf("%s File Opened\n" ,a); 
+int main()
+{
+    char fn[100];
+    scanf("%s",fn);
+    FILE *file=fopen(fn,"w");
+    printf("%s File Created Successfully\n",fn);
+    printf("%s File Opened\n",fn);
     fclose(file);
-    printf("%s File Closed" ,a); 
+    printf("%s File Closed\n",fn);
 }
 ```
 
+## Output:
+
+<img width="1055" height="401" alt="Screenshot 2026-11-29 081500" src="https://github.com/user-attachments/assets/e2813adb-9473-428a-8b18-b1c93f35909a" />
 
 
-
-### Output:
-<img width="935" height="312" alt="image" src="https://github.com/user-attachments/assets/d1547267-c312-4618-b441-5dc4c728a43b" />
-
-
-### Result:
+## Result:
 Thus, the program is verified successfully
  
----
+
 
 ## EXP NO:4   PROGRAM TO READ A FILE NAME FROM USER, WRITE THAT FILE AND INSERT TEXT IN TO THAT FILE
-
-### Aim:
-To write a C program to read, a file and insert text in that file.
-
-### Algorithm:
+## Aim:
+To write a C program to read, a file and insert text in that file
+## Algorithm:
 1.	Include the necessary header file stdio.h.
 2.	Begin the main function.
 3.	Declare a file pointer p.
@@ -168,48 +167,58 @@ Use scanf to input the file name into the name array and the number of strings i
 -	If successful, continue to the next step.
 -	If unsuccessful, print an error message and exit the program with a non-zero status.
 6.	Print a message indicating that the file has been opened successfully.
-7.	Use a loop to input strings from the user and write them to the file using fputs.
-8.	Use fclose to close the file.
-9.	Print a message indicating that data has been added successfully.
-10.	End the main function.
-11.	Return 0 to indicate successful program execution.
+1.	Use a loop to input strings from the user and write them to the file using fputs.
+2.	Use fclose to close the file.
+3.	Print a message indicating that data has been added successfully.
+4.	End the main function.
+5.	Return 0 to indicate successful program execution.
  
-### Program:
-```c
-#include <stdio.h> 
+## Program:
 
-int main(){
-    FILE *p;
-    char name[20]; 
-    int num;
-    char text[50]; 
-    scanf("%s%d",name,&num); 
-    p=fopen("name","w"); 
-    printf("%s Opened",name); 
-    for(int i=0;i<num;i++){
-        scanf("%s",text); fputs(text,p);
+```
+#include <stdio.h>
+int main()
+{
+    char fn[100];
+    scanf("%s",fn);
+    
+    FILE *file=fopen(fn,"w");
+    printf("%s Opened\n",fn);
+    
+    int n;
+    char wd[100];
+    scanf("%d",&n);
+    for(int i=0;i<n;i++)
+    {
+        scanf("%s",wd);
+        fputs(wd,file);
     }
-    printf("\nData added Successfully");
+    printf("Data added Successfully");
 }
 ```
 
 
-### Output:
-
-<img width="640" height="296" alt="image" src="https://github.com/user-attachments/assets/cabd2553-af72-4f09-a981-cecda5d75e83" />
 
 
-### Result:
+
+## Output:
+
+<img width="977" height="383" alt="Screenshot 2026-11-29 081641" src="https://github.com/user-attachments/assets/0f636ddb-8764-4686-8410-8b8dbce51e93" />
+
+
+
+
+## Result:
 Thus, the program is verified successfully
 
----
+
 
 ## Ex No 5 : C PROGRAM TO DISPLAY STUDENT DETAILS USING STRUCTURE
 
-### Aim:
+## Aim:
 The aim of this program is to dynamically allocate memory to store information about multiple subjects (name and marks), input the details for each subject, and then display the stored information. Finally, it frees the allocated memory to prevent memory leaks.
 
-### Algorithm:
+## Algorithm:
 1.Input the number of subjects.
 
 2.Read the integer value n from the user, which represents the number of subjects.
@@ -236,9 +245,9 @@ The aim of this program is to dynamically allocate memory to store information a
 
 13.End the program by returning 0.
 
-### Program:
+## Program:
 
-```c
+```
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -273,13 +282,12 @@ int main() {
 
 
 
-### Output:
-
-<img width="394" height="266" alt="image" src="https://github.com/user-attachments/assets/59711b69-6a11-438a-bd1e-881fa34f1464" />
+## Output:
 
 
 
+<img width="396" height="272" alt="Screenshot 2026-11-29 082237" src="https://github.com/user-attachments/assets/397ee6f6-2e0c-4c7d-999d-f061d87a9906" />
 
 
-### Result:
+## Result:
 Thus, the program is verified successfully
